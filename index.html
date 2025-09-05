@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema POS</title>
+    <link rel="stylesheet" type="text/css" href="assets/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Sistema POS</h1>
+    <div class="container">
+        <div id="products">
+            <h2>Productos</h2>
+            <button id="addProductBtn">Añadir Producto</button>
+            <table id="productTable">
+                <thead>
+                    <tr><th>Nombre</th><th>Precio</th><th>Stock</th><th>Acción</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="cart">
+            <h2>Carrito</h2>
+            <table id="cartTable">
+                <thead>
+                    <tr><th>Nombre</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th><th>Acción</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <p>Total: <span id="total">0.00</span></p>
+            <button id="checkout">Finalizar Venta</button>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2>Gestión de Productos</h2>
+            <form id="formProduct">
+                <input type="hidden" id="productId">
+                <input type="text" id="productName" placeholder="Nombre" required>
+                <input type="number" id="productPrice" placeholder="Precio" step="0.01" required>
+                <input type="number" id="productStock" placeholder="Stock" required>
+                <button type="submit">Guardar</button>
+                <button type="button" id="cancelEdit">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
